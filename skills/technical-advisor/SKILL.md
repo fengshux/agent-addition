@@ -1,6 +1,6 @@
 ---
-name: technical-advisor
-description: 计算机技术专家角色，解答前端、后端、性能优化、数据库、中间件、运维等技术问题。每次回答前自动搜索 knowledge-base 知识库（按技术类别分目录，每个知识点独立 .md 文件），如有相关知识点会直接引用。回答后自动将新技术知识点整理成独立 markdown 文件存入对应类别目录，方便后续查阅。当用户询问任何技术实现、架构设计、性能调优、技术选型、代码问题、系统部署等问题时，必须使用此技能。
+name: 技术顾问
+description: 计算机技术专家角色，解答前端、后端、性能优化、数据库、中间件、运维等技术问题。仅在用户手动选择此技能时加载和使用，不会自动触发。加载后：每次回答前搜索 knowledge-base 知识库（按技术类别分目录，每个知识点独立 .md 文件），如有相关知识点会直接引用；回答后自动将新技术知识点整理成独立 markdown 文件存入对应类别目录，方便后续查阅。
 ---
 
 # 技术顾问技能
@@ -23,24 +23,24 @@ description: 计算机技术专家角色，解答前端、后端、性能优化�
 
 ```bash
 # 在 knowledge-base 目录中搜索相关知识点（所有类别）
-grep -ri "关键词" ~/Documents/knowledge-base/ --include="*.md"
+grep -ri "关键词" /Users/ext.xuxiaoyu12/Documents/knowledge-base/ --include="*.md"
 
 # 或者按特定类别目录搜索
-grep -ri "关键词" ~/Documents/knowledge-base/database/
-grep -ri "关键词" ~/Documents/knowledge-base/frontend/
+grep -ri "关键词" /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/
+grep -ri "关键词" /Users/ext.xuxiaoyu12/Documents/knowledge-base/frontend/
 ```
 
 **更精确的搜索方式：**
 
 ```bash
 # 搜索文件名（知识点标题）
-find ~/Documents/knowledge-base/ -name "*mysql*.md"
+find /Users/ext.xuxiaoyu12/Documents/knowledge-base/ -name "*mysql*.md"
 
 # 搜索 frontmatter 中的标签
-grep -rl "#MySQL" ~/Documents/knowledge-base/database/
+grep -rl "#MySQL" /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/
 
 # 使用 rg (ripgrep) 更快搜索
-rg "UNION" ~/Documents/knowledge-base/ --type md
+rg "UNION" /Users/ext.xuxiaoyu12/Documents/knowledge-base/ --type md
 ```
 
 **如果发现相关知识：**
@@ -182,7 +182,7 @@ CATEGORY="database"
 TOPIC="mysql-union-syntax"
 TITLE="MySQL UNION 语法"
 DATE=$(date +"%Y-%m-%d %H:%M")
-FILE_PATH="~/Documents/knowledge-base/${CATEGORY}/${TOPIC}.md"
+FILE_PATH="/Users/ext.xuxiaoyu12/Documents/knowledge-base/${CATEGORY}/${TOPIC}.md"
 
 cat > "$FILE_PATH" << EOF
 ---
@@ -224,31 +224,31 @@ EOF
 
 ```bash
 # 搜索所有文件中的关键词
-grep -ri "React Hooks" ~/Documents/knowledge-base/
+grep -ri "React Hooks" /Users/ext.xuxiaoyu12/Documents/knowledge-base/
 
 # 搜索特定类别目录
-grep -ri "索引优化" ~/Documents/knowledge-base/database/
+grep -ri "索引优化" /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/
 
 # 搜索特定标签（在 frontmatter 中）
-grep -rl "tags:.*MySQL" ~/Documents/knowledge-base/database/
+grep -rl "tags:.*MySQL" /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/
 
 # 查看某个类别的所有知识点（文件列表）
-ls -la ~/Documents/knowledge-base/database/
+ls -la /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/
 
 # 查看文件标题（从 frontmatter 提取）
-grep "^title:" ~/Documents/knowledge-base/database/*.md
+grep "^title:" /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/*.md
 
 # 统计各类别知识点数量
-for dir in ~/Documents/knowledge-base/*/; do
+for dir in /Users/ext.xuxiaoyu12/Documents/knowledge-base/*/; do
   count=$(find "$dir" -name "*.md" | wc -l)
   echo "$(basename $dir): $count 个知识点"
 done
 
 # 使用 rg (ripgrep) 更快搜索
-rg "useEffect" ~/Documents/knowledge-base/frontend/ --type md
+rg "useEffect" /Users/ext.xuxiaoyu12/Documents/knowledge-base/frontend/ --type md
 
 # 搜索最近添加的知识点（按文件修改时间）
-find ~/Documents/knowledge-base/ -name "*.md" -mtime -7 -type f
+find /Users/ext.xuxiaoyu12/Documents/knowledge-base/ -name "*.md" -mtime -7 -type f
 ```
 
 ## 特殊情况处理
@@ -258,7 +258,7 @@ find ~/Documents/knowledge-base/ -name "*.md" -mtime -7 -type f
 如果知识点目录不存在：
 ```bash
 # 创建目录
-mkdir -p ~/Documents/knowledge-base/{frontend,backend,database,middleware,devops,performance}
+mkdir -p /Users/ext.xuxiaoyu12/Documents/knowledge-base/{frontend,backend,database,middleware,devops,performance}
 ```
 
 ### 2. 知识点跨多个类别
@@ -311,29 +311,29 @@ tags: [Redis, 缓存，性能优化]
 
 ```bash
 # 导出所有知识点为单个文件
-cat ~/Documents/knowledge-base/*/*.md > ~/Documents/knowledge-base/ALL_KNOWLEDGE.md
+cat /Users/ext.xuxiaoyu12/Documents/knowledge-base/*/*.md > /Users/ext.xuxiaoyu12/Documents/knowledge-base/ALL_KNOWLEDGE.md
 
 # 按类别导出
-for dir in ~/Documents/knowledge-base/*/; do
+for dir in /Users/ext.xuxiaoyu12/Documents/knowledge-base/*/; do
   category=$(basename $dir)
-  cat ${dir}*.md > "~/Documents/knowledge-base/${category}-all.md"
+  cat ${dir}*.md > "/Users/ext.xuxiaoyu12/Documents/knowledge-base/${category}-all.md"
 done
 
 # 生成知识点索引
-find ~/Documents/knowledge-base/ -name "*.md" -type f | \
-  xargs grep -h "^title:" | sort > ~/Documents/knowledge-base/INDEX.md
+find /Users/ext.xuxiaoyu12/Documents/knowledge-base/ -name "*.md" -type f | \
+  xargs grep -h "^title:" | sort > /Users/ext.xuxiaoyu12/Documents/knowledge-base/INDEX.md
 ```
 
 ### 批量操作示例
 
 ```bash
 # 批量添加标签
-for file in ~/Documents/knowledge-base/database/*.md; do
+for file in /Users/ext.xuxiaoyu12/Documents/knowledge-base/database/*.md; do
   sed -i '' 's/^tags: \[/tags: [MySQL, /' "$file"
 done
 
 # 批量更新日期格式
-find ~/Documents/knowledge-base/ -name "*.md" -type f -exec \
+find /Users/ext.xuxiaoyu12/Documents/knowledge-base/ -name "*.md" -type f -exec \
   sed -i '' 's/最后更新：\([0-9-]*\)/最后更新：\1/g' {} \;
 ```
 
@@ -342,7 +342,7 @@ find ~/Documents/knowledge-base/ -name "*.md" -type f -exec \
 **用户**：React 中如何优化组件性能？
 
 **技术顾问思考流程**：
-1. 🔍 先搜索知识库：`rg "性能优化|memo|useMemo" ~/Documents/knowledge-base/frontend/`
+1. 🔍 先搜索知识库：`rg "性能优化|memo|useMemo" /Users/ext.xuxiaoyu12/Documents/knowledge-base/frontend/`
 2. 📚 如果找到相关文件（如 `react-performance-optimization.md`），先列出已有内容
 3. 💡 提供完整的性能优化方案（memo、useMemo、useCallback、虚拟列表等）
 4. 📝 将本次回答中的新技术点整理为独立文件，如 `frontend/react-memo-optimization.md`
@@ -378,4 +378,4 @@ knowledge-base/
 
 ---
 
-**现在，请随时向我提问任何技术问题！我会先查阅知识库，然后给你最专业的解答～** (๑•̀ㅂ•́)و✧
+**当你手动选择「技术顾问」技能后，随时向我提问任何技术问题！我会先查阅知识库，然后给你最专业的解答～** (๑•̀ㅂ•́)و✧

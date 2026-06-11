@@ -11,11 +11,10 @@
 - ✅ **运维 DevOps**：Docker、Kubernetes、CI/CD、监控日志
 - ✅ **性能优化**：系统调优、代码优化、算法优化
 
-## 核心功能
+## 使用方式
 
-### 1️⃣ 智能知识库搜索
-
-**每次回答前自动搜索现有知识库**，避免重复内容，并基于已有知识进行扩展。
+- **触发方式**：在 Loomy 中手动选择「技术顾问」技能后加载使用
+- **技能加载后**：每次回答技术问题前会自动搜索知识库，回答后自动整理新知识点
 
 **示例：**
 ```
@@ -102,13 +101,13 @@ MySQL 查询慢，有一个 100 万用户的表，如何优化查询性能？
 
 ```bash
 # 查看所有技术类别文件
-ls -la ~/Documents/knowledge-base/
+ls -la /Users/ext.xuxiaoyu12/Documents/knowledge-base/
 
 # 查看前端知识点
-grep "^## " ~/Documents/knowledge-base/frontend.md
+grep "^## " /Users/ext.xuxiaoyu12/Documents/knowledge-base/frontend.md
 
 # 搜索特定技术点
-grep -rn "React Hooks" ~/Documents/knowledge-base/
+grep -rn "React Hooks" /Users/ext.xuxiaoyu12/Documents/knowledge-base/
 ```
 
 ### 搜索技巧
@@ -164,19 +163,19 @@ grep -c "^## " knowledge-base/ALL_KNOWLEDGE.md
 
 技能已创建在以下位置：
 ```
-~/Documents/technical-advisor/
+/Users/ext.xuxiaoyu12/Documents/Loomy Workspace/technical-advisor/
 ```
 
 **安装步骤：**
 ```bash
 # 复制到 Loomy 技能目录
-cp -r ~/Documents/technical-advisor \
+cp -r /Users/ext.xuxiaoyu12/Documents/Loomy Workspace/technical-advisor \
       ~/.config/loomy-opencode/skills/
 ```
 
 **使用方法：**
-- 重启 Loomy 或新开一个会话
-- 直接提问技术问题即可自动触发技能
+- 在 Loomy 中手动选择「技术顾问」技能后即可使用
+- 加载后直接提问技术问题即可获得专业解答
 
 ## 测试案例
 
@@ -189,7 +188,7 @@ cp -r ~/Documents/technical-advisor \
 运行测试：
 ```bash
 # 在技能创建工具中运行 evals
-cd ~/Documents/technical-advisor
+cd /Users/ext.xuxiaoyu12/Documents/Loomy Workspace/technical-advisor
 ```
 
 ## 常见问题
@@ -210,7 +209,9 @@ A: 每次添加都会遵循统一的格式规范，包含核心概念、代码�
 
 ## 🎯 开始使用
 
-现在你可以随时向我提问任何技术问题，我会：
+> **提示**：本技能需要你在 Loomy 中**手动选择**「技术顾问」才会激活，不会自动触发哦～
+
+选择加载后，我可以帮你解答任何技术问题，工作流程是：
 1. 🔍 先搜索知识库，看看有没有相关内容
 2. 📚 如果有，先列出已有知识点
 3. 💡 提供专业的技术解答和代码示例

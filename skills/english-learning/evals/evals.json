@@ -1,0 +1,41 @@
+{
+  "skill_name": "english-learning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我分析这个考研英语长难句：\"The American spymaster who built the Office of Strategic Services in the World War II and later laid the roots for the CIA was fascinated with information.\" 我看不懂它的结构，帮我拆解一下并翻译。",
+      "expected_output": "逐层拆解句子结构（找主干→划修饰→调语序），给出中文翻译，并解释其中核心语法点。",
+      "files": [],
+      "expectations": [
+        "输出中包含句子主干的标识（如主干/主句/main clause 或加粗标注）",
+        "输出中包含中文翻译",
+        "输出中解释了一个或多个语法知识点（如定语从句、同位语等）",
+        "输出中提到了考研英语备考相关内容"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我想学英语，要准备考研。你帮我看看我什么水平，然后给我定个学习计划吧。",
+      "expected_output": "先进行对话式英语水平评估，然后生成一份结构化的周学习计划，并将用户档案写入 ~/Documents/english/profile.md。",
+      "files": [],
+      "expectations": [
+        "先通过对话与用户互动来进行英语水平评估",
+        "根据评估结果生成了包含每日安排的结构化周学习计划",
+        "输出中提到了考研英语相关内容",
+        "将学习计划写入了 ~/Documents/english/ 目录下的文件"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "帮我改一下这篇考研英语小作文：\n\nDear John,\nI am writing to you for invite you to join our English Corner. It will hold every Friday evening from 7 to 9 in the student center. We discuss many interesting topic and share our learning experience. I think you will like it very much.\n\nYours,\nLi Ming",
+      "expected_output": "指出作文中的语法和表达问题（先说亮点再说问题），逐句批改，最终给出润色版。",
+      "files": [],
+      "expectations": [
+        "先指出作文中的亮点或优点",
+        "指出了作文中的语法问题（如 invite→inviting, will hold→will be held 等）",
+        "输出了润色后的完整版本",
+        "语气鼓励、温柔，不以否定方式纠错"
+      ]
+    }
+  ]
+}
